@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikamart.com — Global Marketplace, Services & Resale</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#312e81" />
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #312e81;
+      --bg3: #7c3aed;
+      --accent: #f97316;
+      --accent2: #ec4899;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+      min-height: 100vh;
+      color: var(--text);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.95);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      font-size: 13px;
+      background: rgba(255,255,255,0.06);
+    }
+    .brand-title { font-weight: 800; font-size: 16px; }
+    .nav-bar {
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 8px 16px;
+    }
+    .nav-btn {
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .nav-btn.active, .nav-btn:hover {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #fff;
+      border-color: transparent;
+    }
+    .container { max-width: 1180px; margin: 20px auto; padding: 0 14px 40px; }
+    .panel { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: 0 20px 45px rgba(0,0,0,0.28); }
+    .hero { background: linear-gradient(120deg, #1e1b4b, #4c1d95 55%, #be185d); color: #fff; padding: 28px 22px; border-radius: 16px; margin-bottom: 18px; }
+    .hero h1 { margin: 0 0 10px; font-size: 26px; }
+    .hero p { margin: 0 0 14px; color: #e2e8f0; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .card { border: 1px solid var(--border); border-radius: 14px; padding: 15px; background: var(--soft); display: flex; flex-direction: column; gap: 8px; }
+    .stat-card { background: linear-gradient(135deg, #eef2ff, #fdf2f8); border: 1px solid #c7d2fe; border-radius: 14px; padding: 16px; text-align: center; }
+    .stat-card h3 { margin: 0; font-size: 26px; color: #312e81; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input, select { padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; }
+    button.primary { background: #0f172a; color: #fff; border: none; padding: 9px 15px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+    button.accent { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; border: none; padding: 9px 15px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+    button.outline { background: #fff; color: #312e81; border: 1px solid #312e81; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+    .cat-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .cat-btn { padding: 6px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 600; }
+    .cat-btn.active { background: var(--bg2); color: #fff; border-color: var(--bg2); }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e0e7ff; color: #3730a3; width: fit-content; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .notice { background: #fffbeb; border-left: 4px solid var(--warn); padding: 12px 14px; border-radius: 10px; margin: 12px 0; font-size: 13.5px; }
+    .footer { text-align: center; color: #e2e8f0; font-size: 13px; padding: 18px 12px 28px; }
+    .admin-link { color: #fde68a; background: none; border: none; cursor: pointer; font-size: 13px; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="meta-bar">
+      <div><span class="brand-title">Vikamart.com</span><span id="clockBar" style="margin-left:8px; color:#cbd5e1;"></span></div>
+      <div class="row">
+        <input id="globalSearch" type="search" placeholder="Search..." />
+        <select id="langSelectTop" onchange="setLang(this.value)">
+          <option value="en">EN</option>
+          <option value="hi">हिन्दी</option>
+          <option value="es">ES</option>
+        </select>
+      </div>
+    </div>
+    <nav class="nav-bar" id="navBar"></nav>
+  </header>
+  <main class="container"><section class="panel" id="view"></section></main>
+  <footer class="footer">
+    © 2026 Vikamart.com — Zero Cost Marketplace |
+    <button class="admin-link" onclick="openAdmin()">Admin Panel</button>
+  </footer>
+  <script>
+    const I18N = {
+      en: { welcomeTitle: "Welcome to Vikamart", heroSub: "Shopping, verified services, and resale.", pages: ["Welcome","Offers","Shopping","Cart","Orders","Services","Buy & Sell","Contact"] },
+      hi: { welcomeTitle: "विका-मार्ट में आपका स्वागत है", heroSub: "ख़रीदारी, सत्यापित सेवाएँ और क्रय-विक्रय।", pages: ["स्वागत","ऑफ़र","ख़रीदारी","कार्ट","आदेश","सेवाएँ","क्रय-विक्रय","संपर्क"] },
+      es: { welcomeTitle: "Bienvenido a Vikamart", heroSub: "Compras, servicios y reventa.", pages: ["Inicio","Ofertas","Tienda","Carrito","Pedidos","Servicios","Compraventa","Contacto"] }
+    };
+    const ADMIN_PIN = "2026";
+    const DEFAULT_STATE = {
+      lang: "en", page: 0, category: "All", sellerUser: null, pendingOtp: null, pendingContact: "", adminUnlocked: false,
+      cart: [],
+      products: [
+        { id: 1, name: "Noise-Canceling Headphones", cat: "Electronics", price: 2499, affiliateUrl: "https://example.com" },
+        { id: 2, name: "Cotton Kurta Set", cat: "Apparel", price: 1199, affiliateUrl: "https://example.com" }
+      ],
+      offers: [{ title: "Launch Offer", detail: "Zero-cost global marketplace live." }],
+      orders: [{ id: "VKM-1024", status: "Confirmed", total: 2499 }],
+      approvedServices: [{ id: 1, name: "Home Electrician", provider: "Ramesh Verma", area: "Jaipur" }],
+      pendingServices: [],
+      resale: [{ id: 1, title: "Used Bicycle", price: 4500, owner: "demo@vikamart.com" }],
+      feedback: []
+    };
+    let state = JSON.parse(localStorage.getItem("vikamart_v4") || "null") || structuredClone(DEFAULT_STATE);
+    const save = () => localStorage.setItem("vikamart_v4", JSON.stringify(state));
+    const updateClock = () => { document.getElementById("clockBar").textContent = "| " + new Date().toLocaleString(); };
+    window.setLang = (l) => { state.lang = l; save(); render(); };
+    window.go = (i) => { state.page = i; save(); render(); };
+    window.openAdmin = () => {
+      if (!state.adminUnlocked && prompt("Admin PIN (2026):") !== ADMIN_PIN) return alert("Wrong PIN");
+      state.adminUnlocked = true; state.page = 8; save(); render();
+    };
+    function render() {
+      updateClock();
+      const t = I18N[state.lang];
+      const nav = document.getElementById("navBar");
+      nav.innerHTML = t.pages.map((p, i) => `<button class="nav-btn ${state.page===i?"active":""}" onclick="go(${i})">${p}</button>`).join("")
+        + (state.adminUnlocked ? `<button class="nav-btn ${state.page===8?"active":""}" onclick="go(8)">Admin</button>` : "");
+      const view = document.getElementById("view");
+      if (state.page === 0) {
+        view.innerHTML = `<div class="hero"><h1>${t.welcomeTitle}</h1><p>${t.heroSub}</p><button class="accent" onclick="go(2)">${t.pages[2]} →</button></div>`;
+      } else if (state.page === 2) {
+        view.innerHTML = `<h2>${t.pages[2]}</h2><div class="grid">${state.products.map(p=>`<div class="card"><span class="badge">${p.cat}</span><strong>${p.name}</strong><span>₹${p.price}</span><button class="accent" onclick="addCart(${p.id})">Add to Cart</button></div>`).join("")}</div>`;
+      } else if (state.page === 3) {
+        const total = state.cart.reduce((s,i)=>s+i.price*i.qty,0);
+        view.innerHTML = `<h2>${t.pages[3]}</h2><h3>Total: ₹${total}</h3><button class="accent" onclick="checkout(${total})">Place Order</button>`;
+      } else if (state.page === 4) {
+        view.innerHTML = `<h2>${t.pages[4]}</h2>` + state.orders.map(o=>`<div class="card"><strong>${o.id}</strong><span>${o.status} — ₹${o.total}</span></div>`).join("");
+      } else if (state.page === 5) {
+        view.innerHTML = `<h2>${t.pages[5]}</h2>` + state.approvedServices.map(s=>`<div class="card"><strong>${s.name}</strong><span>${s.provider} (${s.area})</span></div>`).join("");
+      } else if (state.page === 6) {
+        view.innerHTML = !state.sellerUser ? `
+          <h2>${t.pages[6]}</h2>
+          <div class="card"><input id="cIn" placeholder="Mobile or Gmail" /><button class="primary" onclick="sendOtp()">Send OTP</button>
+          ${state.pendingOtp ? `<div>OTP: <strong>${state.pendingOtp}</strong> <input id="oIn" placeholder="OTP" /><button class="accent" onclick="verifyOtp()">Verify</button></div>` : ""}</div>
+        ` : `
+          <h2>${t.pages[6]}</h2>
+          <p>Seller: <strong>${state.sellerUser}</strong> <button class="outline" onclick="logoutSeller()">Logout</button></p>
+          <div class="grid">${state.resale.map(r=>`<div class="card"><strong>${r.title}</strong><span>₹${r.price}</span></div>`).join("")}</div>
+        `;
+      } else if (state.page === 8 && state.adminUnlocked) {
+        view.innerHTML = `<h2>Admin Panel</h2><div class="grid"><div class="stat-card"><h3>${state.products.length}</h3>Products</div><div class="stat-card"><h3>${state.approvedServices.length}</h3>Services</div></div>`;
+      } else {
+        view.innerHTML = `<h2>${t.pages[state.page] || "Vikamart"}</h2><p class="muted">Vikamart.com zero-cost community platform.</p>`;
+      }
+    }
+    window.addCart = (id) => { const p=state.products.find(x=>x.id===id); const ex=state.cart.find(x=>x.id===id); if(ex)ex.qty++; else state.cart.push({id:p.id,name:p.name,price:p.price,qty:1}); save(); alert("Added"); };
+    window.checkout = (total) => { if(!total)return alert("Empty"); state.orders.unshift({id:"VKM-"+Math.floor(1000+Math.random()*9000),status:"Confirmed",total}); state.cart=[]; save(); go(4); };
+    window.sendOtp = () => { state.pendingContact=cIn.value.trim(); state.pendingOtp=String(Math.floor(1000+Math.random()*9000)); save(); render(); };
+    window.verifyOtp = () => { if(oIn.value.trim()!==state.pendingOtp)return alert("Invalid"); state.sellerUser=state.pendingContact||"user"; state.pendingOtp=null; save(); render(); };
+    window.logoutSeller = () => { state.sellerUser=null; save(); render(); };
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+    setInterval(updateClock, 1000); render();
+  </script>
+</body>
+</html>
