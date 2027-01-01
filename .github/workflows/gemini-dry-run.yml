@@ -1,7 +1,8 @@
 name: Vikamart Gemini Setup Dry Run
 
 on:
-  workflow_dispatch:
+  push:
+    branches: ["setup/gemini-autonomous-agent"]
 
 permissions:
   contents: read
