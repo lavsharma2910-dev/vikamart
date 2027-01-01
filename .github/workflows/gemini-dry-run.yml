@@ -1,0 +1,66 @@
+name: Vikamart Gemini Setup Dry Run
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vikamart-gemini-dry-run-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  setup-dry-run:
+    name: Read-only setup checks
+    if: github.ref == 'refs/heads/setup/gemini-autonomous-agent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify branch and required project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "setup/gemini-autonomous-agent"
+          for file in index.html manifest.json sw.js .github/AI_GOVERNANCE.md .github/workflows/deploy.yml; do
+            test -f "$file" || { echo "::error::Missing required file: $file"; exit 1; }
+            echo "PASS: found $file"
+          done
+
+      - name: Verify zero-cost and approval governance
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -qi "zero-cost rule" .github/AI_GOVERNANCE.md
+          grep -q 'Never commit directly to `main`' .github/AI_GOVERNANCE.md
+          grep -q 'A human maintainer must review' .github/AI_GOVERNANCE.md
+          echo "PASS: zero-cost, branch isolation, and human-review rules are present"
+
+      - name: Verify production deployment remains main-only
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'branches: \["main"\]' .github/workflows/deploy.yml
+          echo "PASS: existing Pages deployment workflow is configured for main only"
+
+      - name: Validate manifest JSON and JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m json.tool manifest.json > /dev/null
+          node --check sw.js
+          echo "PASS: manifest.json is valid JSON"
+          echo "PASS: sw.js passes Node syntax check"
+
+      - name: Report safe dry-run boundary
+        shell: bash
+        run: |
+          echo "DRY RUN ONLY: no Gemini API call was made."
+          echo "No API key or repository secret was read."
+          echo "No files were modified by this workflow."
+          echo "No pull request, merge, or deployment was performed."
